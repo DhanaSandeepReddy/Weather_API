@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weather</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'home_page/index.css' %}">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="brand">Weather Lookup</h1>
+      <p class="subtitle">Enter a city name to get current weather + 3-day forecast</p>
+    </header>
+
+    <section class="search">
+      <form action="" method="post" class="search__form" autocomplete="off">
+        {% csrf_token %}
+        <label for="city" class="visually-hidden">City</label>
+        <input id="city" name="city" type="text" placeholder="Enter city name (e.g. Punjagutta)" value="{{ request.POST.city }}" />
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </section>
+
+    <!-- Current weather -->
+    <section class="current" aria-live="polite">
+      {% if temp or desc or wind %}
+      <div class="card current__card">
+        <div class="current__left">
+          <div class="temp">{{ temp }}</div>
+          <div class="desc">{{ desc }}</div>
+        </div>
+        <div class="current__right">
+          <div class="wind">Wind: {{ wind }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div class="card help">Search for a city to see weather.</div>
+      {% endif %}
+    </section>
+
+    <!-- Forecast list -->
+    <section class="forecast" aria-label="3 day forecast">
+      <div class="forecast__grid">
+        {% for i in forecast %}
+        <article class="card forecast__item">
+          <div class="forecast__day">DAY : {{ i.day }}</div>
+          <div class="forecast__temp">TEMP : {{ i.temperature }}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Weather Report taken from a API</small>
+    </footer>
+  </main>
+</body>
+</html>
